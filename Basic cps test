@@ -1,5 +1,5 @@
 #clicks per seccond game
-import time
+# import time
 import threading
 #Pygame import and initalisaiton
 import pygame
@@ -111,6 +111,7 @@ class cpstest(window):
         self.ended=False
         self.delta_t=0.0
         start_time=0.0
+        self.cps=0.0
         self.threading_timer=threading.Timer(5.0,lambda:print("ended"))
         super().__init__(name=str(self.duration)+"_seconds",
                 bg_colour=(200,200,200),buttons=
@@ -123,8 +124,8 @@ class cpstest(window):
                 (Button("Reset timer",X_POS=SCREEN_W/2,Y_POS=7*SCREEN_H/8,X_LEN=600,Y_LEN=50,
                  COLOUR=(200,200,125),HOVER_COLOUR=(180,180,80),TEXT="Reset Clicker"),
                  lambda:self.reset_timer())],
-                 texts=[(str(self.duration)+" seconds",(SCREEN_W/2-140,25),100)
-                         ])
+                 texts=[(str(self.duration)+" seconds",(SCREEN_W/2-140,25),100),
+                         ("cps:"+str(self.cps),(SCREEN_W/2-140,550),50)])
         
 
 
@@ -134,14 +135,18 @@ class cpstest(window):
             self.clicks+=1
         
     def start_timer(self):
-        self.threading_timer=threading.Timer(self.duration,lambda:self.end()) ##use lambda to maeke self. ended true?
+        self.threading_timer=threading.Timer(self.duration,lambda:self.end())
         if self.clicks>0 and self.started==False:
             self.threading_timer.start()
             self.started=True
 
     def end(self):
         self.ended=True
+        self.cps=(self.clicks/self.duration)
         print("CPS:",self.clicks/self.duration)
+        # self.texts=[1][0]="CPS:",self.clicks/self.duration
+        self.texts=[(str(self.duration)+" seconds",(SCREEN_W/2-140,25),100),
+                         ("cps:"+str(self.cps),(SCREEN_W/2-140,550),50)]
         
     def reset_timer(self):
         self.clicks=0
